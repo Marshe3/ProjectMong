@@ -53,10 +53,11 @@ For each coding step:
 3. Show the exact code the user can directly type.
 4. If the file is new or short, show the full file.
 5. If the file is large, show the changed section and clearly say where it goes.
-6. Explain important code blocks right after the code.
+6. Include helpful beginner-friendly comments inside the code, focused on intent, responsibility, and non-obvious Unity/C# behavior.
 7. Give a small Unity/editor or code-level test for that step.
 8. Stop after that feature and do not continue to the next feature unless the user asks.
-9. Update the matching `docs/learning/...` part file when editing the repository.
+9. Explain important code blocks right after the code in chat, even if the same explanation will later be written in a document.
+10. Update the matching `docs/learning/...` part file when editing the repository.
 
 ### User-driven typing mode
 
@@ -66,8 +67,11 @@ If the user says they will create files themselves, type the code themselves, or
 2. Start with the file/folder creation instruction only, then wait for the user's next message before moving to code.
 3. Split each implementation step into smaller chat parts such as setup, class shell, fields, methods, explanation, and test checklist.
 4. Explain the code in the chat first, not only in `docs/learning`.
-5. Use learning documents only as a later summary or when the user explicitly asks Codex to update files.
-6. If a previous Codex action already created files against this preference, offer to revert only Codex-created changes and do not continue implementation until that is resolved.
+5. When presenting code for the user to type, include moderate comments in the code so the user can understand the purpose while reading it later.
+6. Use learning documents as an end-of-step summary. If the user has requested automatic end-of-step study-note updates, update the matching `docs/learning/...` file after that step is confirmed complete.
+7. During review, Codex may automatically fix trivial whitespace, formatting slips, and obvious non-behavioral typos without asking first.
+8. Do not strictly review or rewrite comment wording unless it is misleading about behavior, because the user may customize comments for their own learning.
+9. If a previous Codex action already created files against this preference, offer to revert only Codex-created changes and do not continue implementation until that is resolved.
 
 ### Do not do this in tutorial mode
 
@@ -85,6 +89,8 @@ When presenting code for the user to type:
 - Include the intended file path above the code block.
 - Keep code identifiers in English.
 - Keep comments short; Korean comments are allowed when they help understanding.
+- Add comments for class responsibility, important serialized fields, Input System callbacks, physics/update separation, and future-step integration points.
+- Avoid commenting every obvious line; comments should explain why the code exists, not merely repeat what each token says.
 - Prefer simple, readable code over clever compression.
 - Make the code compile as a complete class when possible.
 
@@ -133,6 +139,17 @@ Step boundaries:
 
 If the user says "다음", continue to the next step only.
 If the user asks to review or debug, stay on the current step.
+
+### End-of-step study note update
+
+When a step is complete and the user has asked for study-note synchronization:
+
+1. Review the final code the user typed before writing the note.
+2. Update the matching numbered file under `docs/learning/M1_PlayerController/`.
+3. Include the final directly typed code or the important changed sections.
+4. Explain the code in Korean at beginner-friendly level.
+5. Include Unity Editor setup/test notes and clearly mark anything not verified in Play Mode.
+6. Do not advance to the next implementation step until the document update is reported.
 
 ## 4. Recommended repository documentation layout
 

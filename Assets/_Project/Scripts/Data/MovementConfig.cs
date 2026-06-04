@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Mong.Data
 {
     // Unity Project 창에서 우클릭 메뉴로 MovementConfig 에셋을 만들 수 있게 해준다
-    [CreateAssetMenu(fileName = "MovementConfig", menuName = "Scriptable Objects/MovementConfig")]
+    [CreateAssetMenu(fileName = "MovementConfig", menuName = "Mong/Data/Movement Config")]
     public sealed class MovementConfig : ScriptableObject
     {
         [Header("Horizontal Movement")]
@@ -31,9 +31,10 @@ namespace Mong.Data
         public float Acceleration => acceleration;
         public float Deceleration => deceleration;
         public float JumpForce => jumpForce;
+        public float JumpCutMultiplier => jumpCutMultiplier;
         public float CoyoteTime => coyoteTime;
         public float JumpBufferTime => jumpBufferTime;
-         public float MaxFallSpeed => maxFallSpeed;
+        public float MaxFallSpeed => maxFallSpeed;
         public float DashSpeed => dashSpeed;
         public float DashDuration => dashDuration;
         public float DashCooldown => dashCooldown;
