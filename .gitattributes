@@ -134,6 +134,8 @@ Packages/packages-lock.json linguist-generated
 *.tif                   lfs
 *.tiff                  lfs
 *.webp                  lfs
+*.aseprite              lfs
+*.ase                   lfs
 
 # Compressed Archive
 *.7z                    lfs
