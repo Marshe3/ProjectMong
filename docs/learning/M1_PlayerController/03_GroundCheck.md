@@ -265,6 +265,18 @@ Main Camera
 - Game 뷰에서 Play 했을 때 Player와 Ground가 함께 보인다.
 - Player를 선택했을 때 발밑의 `GroundCheck` 원이 바닥 Collider2D와 겹친다.
 
+## 2026-06-05 추가 확인
+
+사용자가 Unity Editor에서 다음 상태를 확인했다.
+
+- Player에 필요한 렌더링/물리 컴포넌트가 붙어 있다.
+- Player가 Game 뷰에서 보인다.
+- Player가 중력 영향을 받는다.
+- Ground와 접촉된다.
+- `GroundCheck` 검사 원이 발밑에서 바닥과 닿는 상태다.
+
+따라서 Step 03의 Unity 배치 테스트는 통과로 보고, 다음 단계인 Step 04 `PlayerMotor` 수평 이동으로 넘어간다.
+
 ## 자주 생기는 문제
 
 - `groundLayers`에 바닥 레이어를 체크하지 않으면 계속 `IsGrounded == false`가 된다.
